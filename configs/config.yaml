@@ -1,0 +1,71 @@
+# ============================================================
+# Hybrid Image Classification System — Configuration
+# ============================================================
+# Replace the paths below with your actual dataset directories.
+# Dataset must follow ImageFolder format:
+#   train/class1/*.jpg, train/class2/*.jpg, ...
+# ============================================================
+
+dataset:
+  train_path: "data/split_dataset/train"
+  val_path: "data/split_dataset/val"
+  test_path: "data/split_dataset/test"
+  image_size: 224
+  num_workers: 0
+
+backbone:
+  model_name: "efficientnet_b0"        # Options: efficientnet_b0, resnet18
+  pretrained: true
+  freeze_ratio: 0.6                    # Freeze first 60% of layers
+  dropout: 0.4
+  label_smoothing: 0.1
+  learning_rate: 0.001
+  weight_decay: 0.01
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+
+training:
+  batch_size: 32
+  max_epochs: 50
+  early_stopping_patience: 7
+  accumulate_grad_batches: 2
+  precision: 16-mixed                        # Mixed precision (16 or 32)
+  seed: 42
+
+embedding:
+  use_pca: true
+  pca_components: 128
+
+clustering:
+  min_cluster_size: 15
+  min_samples: 5
+  metric: "euclidean"
+
+secondary:
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 6
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+  mlp:
+    hidden_dim: 128
+    dropout: 0.3
+    learning_rate: 0.001
+    max_epochs: 30
+
+fusion:
+  C: 1.0
+  max_iter: 1000
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+paths:
+  saved_models: "saved_models"
+  logs: "logs"

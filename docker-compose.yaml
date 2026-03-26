@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  classifier-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./saved_models:/app/saved_models
+      - ./configs:/app/configs
+    environment:
+      - CONFIG_PATH=configs/config.yaml
+    restart: unless-stopped
